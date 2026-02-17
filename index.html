@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility Digital Sign</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===========================
+     MAIN CONTAINER
+=========================== -->
+<div class="container">
+
+    <!-- ===========================
+         LEFT PANEL
+         Clock + Maps + Tables
+    =========================== -->
+    <div class="left-panel">
+
+        <!-- Top content wrapper: clock + maps -->
+        <div class="top-content">
+
+            <!-- CLOCK -->
+            <div class="clock">
+                <div id="clock">00:00:00</div>
+            </div>
+
+            <!-- MAPS / DIRECTORY -->
+            <div class="maps-container">
+
+                <!-- First two maps side by side -->
+                <div class="maps-row">
+                    <img src="map1.jpg" alt="Floor 1 Map">
+                    <img src="map2.jpg" alt="Floor 2 Map">
+                </div>
+
+                <!-- Third map centered below -->
+                <div class="maps-row single-map">
+                    <img src="map2.jpg" alt="Floor 3 Map">
+                </div>
+
+            </div> <!-- end maps-container -->
+
+        </div> <!-- end top-content -->
+
+        <!-- ===========================
+             EVENTS AND POINTS OF CONTACT TABLES
+        =========================== -->
+        <div class="events-container">
+
+            <!-- EVENTS TABLE -->
+            <div class="table-wrapper">
+                <h2 class="section-title">Events</h2>
+                <table class="event-table">
+                    <tbody>
+                        <tr>
+                            <td>Security Awareness Brief</td>
+                            <td>A100</td>
+                        </tr>
+                        <tr>
+                            <td>IT Network Training</td>
+                            <td>A101</td>
+                        </tr>
+                        <tr>
+                            <td>Fire Drill</td>
+                            <td>A102</td>
+                        </tr>
+                        <tr>
+                            <td>Monthly Staff Meeting</td>
+                            <td>A103</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- POINTS OF CONTACT TABLE -->
+            <div class="table-wrapper">
+                <h2 class="section-title">Quick Points of Contact</h2>
+                <table class="event-table">
+                    <tbody>
+                        <tr>
+                            <td>Bldg. XXXX Security</td>
+                            <td>A100 / Ex. 1234</td>
+                        </tr>
+						 <tr>
+                            <td>Bldg. XXXX Security</td>
+                            <td>A100 / Ex. 1234</td>
+                        </tr>
+                        <tr>
+                            <td>Bldg. XXXX IT</td>
+                            <td>A100 / Ex. 1234</td>
+                        </tr>
+                        <tr>
+                            <td>Bldg. XXXX IT</td>
+                            <td>A100 / Ex. 1234</td>
+                        </tr>
+                        <tr>
+                            <td>Front Desk</td>
+                            <td>A100 / Ex. 1234</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div> <!-- end events-container -->
+
+    </div> <!-- end left-panel -->
+
+    <!-- ===========================
+         RIGHT PANEL
+         Rotating Posters
+    =========================== -->
+    <div class="right-panel">
+        <img id="poster" src="" alt="Security Poster">
+    </div>
+
+</div> <!-- end container -->
+
+<!-- ===========================
+     JAVASCRIPT
+=========================== -->
+<script>
+    // ===========================
+    // 24-HOUR CLOCK
+    // ===========================
+    function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2,'0');
+        const minutes = String(now.getMinutes()).padStart(2,'0');
+        const seconds = String(now.getSeconds()).padStart(2,'0');
+        document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // ===========================
+    // ROTATING POSTERS
+    // ===========================
+    const posters = [
+        "Security1.jpg",
+        "Security2.jpg",
+        "Security3.jpg",
+        "Security4.jpg",
+    ];
+
+    let currentPosterIndex = 0;
+    const posterElement = document.getElementById("poster");
+    posterElement.src = posters[currentPosterIndex];
+
+    function rotatePoster() {
+        currentPosterIndex = (currentPosterIndex + 1) % posters.length;
+        posterElement.src = posters[currentPosterIndex];
+    }
+    setInterval(rotatePoster, 7000);
+</script>
+
+</body>
+</html>
