@@ -39,7 +39,7 @@ body {
 .top-content {
     display: flex;
     flex-direction: column;
-    gap: 5px; /* small spacing between clock and maps */
+    gap: 0px; /* small spacing between clock and maps */
 }
 
 /* Clock */
@@ -61,8 +61,8 @@ body {
 .maps-row {
     display: flex;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 10px;
+    gap: 5px;
+    margin-bottom: 5px;
 }
 
 /* Single map row (third map) */
